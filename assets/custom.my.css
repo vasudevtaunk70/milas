@@ -1,0 +1,25 @@
+button.button.button--outline.w-full {
+    padding: 12px !important;
+}
+.footer__aside .payment-methods {
+    max-width: 30rem;
+    justify-content: center;
+    filter: grayscale(100%);
+}
+.banner.banner--error.text-start {
+    color: black;
+    background-color: #307A07;
+}
+.shopify-policy__title {
+    text-transform: unset !important;
+}
+textarea#input--sections--18953462906968__cart-drawer--note {
+    margin-bottom: 40px;
+}
+#terms-of-service-policy-modal span {
+    font-size: 16px !important;
+}
+
+.go06b0 span {
+    font-size: 16px !important;
+}

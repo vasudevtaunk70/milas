@@ -1,0 +1,1026 @@
+{% doc %}
+  @prompt
+    Create a clean and elegant website footer section with a minimal, luxury-style design (beige or off-white background, black text, refined serif and sans-serif fonts).
+    
+    The footer should be divided into four main columns:
+    
+    1️⃣ Follow us (Newsletter)
+    
+    Heading: “Follow us”
+    
+    Text: “Subscribe to our Newsletter, receive exclusive updates on the latest news from the Maison and benefit from a 15% discount on your first order.”
+    
+    Email input field (placeholder: “E-mail”) and a black “Subscribe” button.
+    
+    Below that, show social media icons (Instagram, Pinterest, TikTok, Facebook, Spotify).
+    
+    2️⃣ Help
+    
+    Heading: “Help”
+    
+    Sub-links:
+    
+    Customer service available Monday to Friday from 9am to 5pm by email or via WhatsApp (linked text).
+    
+    FAQ
+    
+    Contact
+    
+    Delivery & Returns
+    
+    Return your Order
+    
+    3️⃣ More info
+    
+    Heading: “More info”
+    
+    Sub-links:
+    
+    Guides & Advice
+    
+    Size Guide
+    
+    Loyalty Program
+    
+    Referral Program
+    
+    Partnerships
+    
+    Personalization
+    
+    Repairs
+    
+    4️⃣ About us
+    
+    Heading: “About us”
+    
+    Sub-links:
+    
+    La Maison
+    
+    Sustainability
+    
+    Magazine
+    
+    Stores
+    
+    Keep layout symmetrical, with enough spacing between columns. Use subtle divider lines or equal padding for balance.
+    The style should feel premium, inspired by luxury fashion or lifestyle brands., tmake ami ja instruction diyeci oigulay koro baki kicy koiro nh, amr ai section e kicu lequid error eshece oita thik kore daw
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-luxury-footer-{{ ai_gen_id }} {
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    padding: {{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px;
+  }
+
+  .ai-luxury-footer__container-{{ ai_gen_id }} {
+    max-width: {{ block.settings.container_width }}px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-luxury-footer__grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: {{ block.settings.column_gap }}px;
+  }
+
+  .ai-luxury-footer__column-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-luxury-footer__heading-{{ ai_gen_id }} {
+    font-family: {{ block.settings.heading_font.family }}, {{ block.settings.heading_font.fallback_families }};
+    font-weight: {{ block.settings.heading_font.weight }};
+    font-style: {{ block.settings.heading_font.style }};
+    font-size: {{ block.settings.heading_size }}px;
+    margin: 0 0 {{ block.settings.heading_spacing }}px 0;
+    letter-spacing: {{ block.settings.heading_letter_spacing }}px;
+    text-transform: {{ block.settings.heading_text_transform }};
+  }
+
+  .ai-luxury-footer__text-{{ ai_gen_id }} {
+    font-family: {{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }};
+    font-weight: {{ block.settings.body_font.weight }};
+    font-style: {{ block.settings.body_font.style }};
+    font-size: {{ block.settings.body_text_size }}px;
+    line-height: 1.6;
+    margin: 0 0 {{ block.settings.text_spacing }}px 0;
+  }
+
+  .ai-luxury-footer__form-{{ ai_gen_id }} {
+    display: flex;
+    gap: 8px;
+    margin-bottom: {{ block.settings.text_spacing }}px;
+  }
+
+  .ai-luxury-footer__input-{{ ai_gen_id }} {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid {{ block.settings.input_border_color }};
+    background-color: {{ block.settings.input_background }};
+    color: {{ block.settings.text_color }};
+    font-family: {{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }};
+    font-size: {{ block.settings.body_text_size }}px;
+    border-radius: 0;
+  }
+
+  .ai-luxury-footer__input-{{ ai_gen_id }}::placeholder {
+    color: {{ block.settings.placeholder_color }};
+  }
+
+  .ai-luxury-footer__button-{{ ai_gen_id }} {
+    padding: 12px 24px;
+    background-color: {{ block.settings.button_background }};
+    color: {{ block.settings.button_text_color }};
+    border: none;
+    font-family: {{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }};
+    font-size: {{ block.settings.body_text_size }}px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-transform: {{ block.settings.button_text_transform }};
+    letter-spacing: {{ block.settings.button_letter_spacing }}px;
+  }
+
+  .ai-luxury-footer__button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_background }};
+  }
+
+  .ai-luxury-footer__social-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ block.settings.social_icon_spacing }}px;
+    margin-top: 8px;
+  }
+
+  .ai-luxury-footer__social-link-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: {{ block.settings.social_icon_size }}px;
+    height: {{ block.settings.social_icon_size }}px;
+    color: {{ block.settings.text_color }};
+    transition: opacity 0.3s ease;
+  }
+
+  .ai-luxury-footer__social-link-{{ ai_gen_id }}:hover {
+    opacity: 0.6;
+  }
+
+  .ai-luxury-footer__social-link-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .ai-luxury-footer__links-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.link_spacing }}px;
+  }
+
+  .ai-luxury-footer__link-{{ ai_gen_id }} {
+    font-family: {{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }};
+    font-weight: {{ block.settings.body_font.weight }};
+    font-style: {{ block.settings.body_font.style }};
+    font-size: {{ block.settings.body_text_size }}px;
+    color: {{ block.settings.text_color }};
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    line-height: 1.6;
+  }
+
+  .ai-luxury-footer__link-{{ ai_gen_id }}:hover {
+    opacity: 0.6;
+  }
+
+  .ai-luxury-footer__message-{{ ai_gen_id }} {
+    margin-top: 12px;
+    font-size: {{ block.settings.body_text_size }}px;
+  }
+
+  .ai-luxury-footer__success-{{ ai_gen_id }} {
+    color: {{ block.settings.success_color }};
+  }
+
+  .ai-luxury-footer__error-{{ ai_gen_id }} {
+    color: {{ block.settings.error_color }};
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-luxury-footer__grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 30px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-luxury-footer__grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .ai-luxury-footer-{{ ai_gen_id }} {
+      padding: 56px 0 56px;
+    }
+
+    .ai-luxury-footer__form-{{ ai_gen_id }} {
+      flex-direction: column;
+    }
+
+    .ai-luxury-footer__button-{{ ai_gen_id }} {
+      width: 100%;
+    }
+  }
+{% endstyle %}
+
+<footer-newsletter-{{ ai_gen_id }}
+  class="ai-luxury-footer-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-luxury-footer__container-{{ ai_gen_id }}">
+    <div class="ai-luxury-footer__grid-{{ ai_gen_id }}">
+      <div class="ai-luxury-footer__column-{{ ai_gen_id }}">
+        <h3 class="ai-luxury-footer__heading-{{ ai_gen_id }}">{{ block.settings.newsletter_heading }}</h3>
+        <p class="ai-luxury-footer__text-{{ ai_gen_id }}">{{ block.settings.newsletter_text }}</p>
+        
+        {% form 'customer' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="ai-luxury-footer__form-{{ ai_gen_id }}">
+            <input
+              type="email"
+              name="contact[email]"
+              class="ai-luxury-footer__input-{{ ai_gen_id }}"
+              value="{{ form.email }}"
+              aria-required="true"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              {% if form.errors %}
+                aria-invalid="true"
+                aria-describedby="ai-luxury-footer-error-{{ ai_gen_id }}"
+              {% endif %}
+              {% if form.posted_successfully? %}
+                aria-describedby="ai-luxury-footer-success-{{ ai_gen_id }}"
+              {% endif %}
+              placeholder="{{ block.settings.email_placeholder }}"
+              required
+            >
+            <button
+              type="submit"
+              class="ai-luxury-footer__button-{{ ai_gen_id }}"
+            >
+              {{ block.settings.button_text }}
+            </button>
+          </div>
+          {% if form.errors %}
+            <div
+              id="ai-luxury-footer-error-{{ ai_gen_id }}"
+              class="ai-luxury-footer__message-{{ ai_gen_id }} ai-luxury-footer__error-{{ ai_gen_id }}"
+            >
+              {{ form.errors.messages.email }}
+            </div>
+          {% endif %}
+          {% if form.posted_successfully? %}
+            <div
+              id="ai-luxury-footer-success-{{ ai_gen_id }}"
+              class="ai-luxury-footer__message-{{ ai_gen_id }} ai-luxury-footer__success-{{ ai_gen_id }}"
+            >
+              {{ block.settings.success_message }}
+            </div>
+          {% endif %}
+        {% endform %}
+
+        <div class="ai-luxury-footer__social-{{ ai_gen_id }}">
+          {% if block.settings.instagram_url != blank %}
+            <a
+              href="{{ block.settings.instagram_url }}"
+              class="ai-luxury-footer__social-link-{{ ai_gen_id }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+          {% endif %}
+          {% if block.settings.pinterest_url != blank %}
+            <a
+              href="{{ block.settings.pinterest_url }}"
+              class="ai-luxury-footer__social-link-{{ ai_gen_id }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Pinterest"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+              </svg>
+            </a>
+          {% endif %}
+          {% if block.settings.tiktok_url != blank %}
+            <a
+              href="{{ block.settings.tiktok_url }}"
+              class="ai-luxury-footer__social-link-{{ ai_gen_id }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="TikTok"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </a>
+          {% endif %}
+          {% if block.settings.facebook_url != blank %}
+            <a
+              href="{{ block.settings.facebook_url }}"
+              class="ai-luxury-footer__social-link-{{ ai_gen_id }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Facebook"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+          {% endif %}
+          {% if block.settings.spotify_url != blank %}
+            <a
+              href="{{ block.settings.spotify_url }}"
+              class="ai-luxury-footer__social-link-{{ ai_gen_id }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Spotify"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-luxury-footer__column-{{ ai_gen_id }}">
+        <h3 class="ai-luxury-footer__heading-{{ ai_gen_id }}">{{ block.settings.help_heading }}</h3>
+        <div class="ai-luxury-footer__links-{{ ai_gen_id }}">
+          <span class="ai-luxury-footer__link-{{ ai_gen_id }}">{{ block.settings.help_text_1 }}</span>
+          {% if block.settings.help_link_1_url != blank %}
+            <a href="{{ block.settings.help_link_1_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.help_link_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.help_link_2_url != blank %}
+            <a href="{{ block.settings.help_link_2_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.help_link_2_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.help_link_3_url != blank %}
+            <a href="{{ block.settings.help_link_3_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.help_link_3_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.help_link_4_url != blank %}
+            <a href="{{ block.settings.help_link_4_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.help_link_4_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-luxury-footer__column-{{ ai_gen_id }}">
+        <h3 class="ai-luxury-footer__heading-{{ ai_gen_id }}">{{ block.settings.info_heading }}</h3>
+        <div class="ai-luxury-footer__links-{{ ai_gen_id }}">
+          {% if block.settings.info_link_1_url != blank %}
+            <a href="{{ block.settings.info_link_1_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.info_link_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.info_link_2_url != blank %}
+            <a href="{{ block.settings.info_link_2_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.info_link_2_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.info_link_3_url != blank %}
+            <a href="{{ block.settings.info_link_3_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.info_link_3_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.info_link_4_url != blank %}
+            <a href="{{ block.settings.info_link_4_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.info_link_4_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.info_link_5_url != blank %}
+            <a href="{{ block.settings.info_link_5_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.info_link_5_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.info_link_6_url != blank %}
+            <a href="{{ block.settings.info_link_6_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.info_link_6_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.info_link_7_url != blank %}
+            <a href="{{ block.settings.info_link_7_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.info_link_7_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-luxury-footer__column-{{ ai_gen_id }}">
+        <h3 class="ai-luxury-footer__heading-{{ ai_gen_id }}">{{ block.settings.about_heading }}</h3>
+        <div class="ai-luxury-footer__links-{{ ai_gen_id }}">
+          {% if block.settings.about_link_1_url != blank %}
+            <a href="{{ block.settings.about_link_1_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.about_link_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.about_link_2_url != blank %}
+            <a href="{{ block.settings.about_link_2_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.about_link_2_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.about_link_3_url != blank %}
+            <a href="{{ block.settings.about_link_3_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.about_link_3_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.about_link_4_url != blank %}
+            <a href="{{ block.settings.about_link_4_url }}" class="ai-luxury-footer__link-{{ ai_gen_id }}">
+              {{ block.settings.about_link_4_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer-newsletter-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FooterNewsletter{{ai_gen_id}} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        const form = this.querySelector('form');
+        if (form) {
+          form.addEventListener('submit', function(e) {
+            const emailInput = form.querySelector('input[type="email"]');
+            if (emailInput && !emailInput.value) {
+              e.preventDefault();
+            }
+          });
+        }
+      }
+    }
+
+    customElements.define('footer-newsletter-{{ ai_gen_id }}', FooterNewsletter{{ai_gen_id}});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Luxury footer",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Container width",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Column gap",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#f3eee6"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "input_background",
+      "label": "Input background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input border",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "placeholder_color",
+      "label": "Placeholder text",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Button hover background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "success_color",
+      "label": "Success message",
+      "default": "#307a07"
+    },
+    {
+      "type": "color",
+      "id": "error_color",
+      "label": "Error message",
+      "default": "#cb2b2b"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "serif"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": 0,
+      "max": 3,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Heading letter spacing",
+      "default": 1
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Heading text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading bottom spacing",
+      "default": 20
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "body_text_size",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Body text size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "text_spacing",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Text bottom spacing",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "link_spacing",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Link spacing",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "button_text_transform",
+      "label": "Button text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "button_letter_spacing",
+      "min": 0,
+      "max": 3,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Button letter spacing",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Newsletter column"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Heading",
+      "default": "Follow us"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Description",
+      "default": "Subscribe to our Newsletter, receive exclusive updates on the latest news from the Maison and benefit from a 15% discount on your first order."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "E-mail"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thank you for subscribing!"
+    },
+    {
+      "type": "header",
+      "content": "Social media"
+    },
+    {
+      "type": "range",
+      "id": "social_icon_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "social_icon_spacing",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon spacing",
+      "default": 16
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "pinterest_url",
+      "label": "Pinterest"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook"
+    },
+    {
+      "type": "url",
+      "id": "spotify_url",
+      "label": "Spotify"
+    },
+    {
+      "type": "header",
+      "content": "Help column"
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Heading",
+      "default": "Help"
+    },
+    {
+      "type": "text",
+      "id": "help_text_1",
+      "label": "Customer service text",
+      "default": "Customer service available Monday to Friday from 9am to 5pm by email or via WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "help_link_1_text",
+      "label": "Link 1 text",
+      "default": "FAQ"
+    },
+    {
+      "type": "url",
+      "id": "help_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "help_link_2_text",
+      "label": "Link 2 text",
+      "default": "Contact"
+    },
+    {
+      "type": "url",
+      "id": "help_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "help_link_3_text",
+      "label": "Link 3 text",
+      "default": "Delivery & Returns"
+    },
+    {
+      "type": "url",
+      "id": "help_link_3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "help_link_4_text",
+      "label": "Link 4 text",
+      "default": "Return your Order"
+    },
+    {
+      "type": "url",
+      "id": "help_link_4_url",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "header",
+      "content": "More info column"
+    },
+    {
+      "type": "text",
+      "id": "info_heading",
+      "label": "Heading",
+      "default": "More info"
+    },
+    {
+      "type": "text",
+      "id": "info_link_1_text",
+      "label": "Link 1 text",
+      "default": "Guides & Advice"
+    },
+    {
+      "type": "url",
+      "id": "info_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "info_link_2_text",
+      "label": "Link 2 text",
+      "default": "Size Guide"
+    },
+    {
+      "type": "url",
+      "id": "info_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "info_link_3_text",
+      "label": "Link 3 text",
+      "default": "Loyalty Program"
+    },
+    {
+      "type": "url",
+      "id": "info_link_3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "info_link_4_text",
+      "label": "Link 4 text",
+      "default": "Referral Program"
+    },
+    {
+      "type": "url",
+      "id": "info_link_4_url",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "text",
+      "id": "info_link_5_text",
+      "label": "Link 5 text",
+      "default": "Partnerships"
+    },
+    {
+      "type": "url",
+      "id": "info_link_5_url",
+      "label": "Link 5 URL"
+    },
+    {
+      "type": "text",
+      "id": "info_link_6_text",
+      "label": "Link 6 text",
+      "default": "Personalization"
+    },
+    {
+      "type": "url",
+      "id": "info_link_6_url",
+      "label": "Link 6 URL"
+    },
+    {
+      "type": "text",
+      "id": "info_link_7_text",
+      "label": "Link 7 text",
+      "default": "Repairs"
+    },
+    {
+      "type": "url",
+      "id": "info_link_7_url",
+      "label": "Link 7 URL"
+    },
+    {
+      "type": "header",
+      "content": "About us column"
+    },
+    {
+      "type": "text",
+      "id": "about_heading",
+      "label": "Heading",
+      "default": "About us"
+    },
+    {
+      "type": "text",
+      "id": "about_link_1_text",
+      "label": "Link 1 text",
+      "default": "La Maison"
+    },
+    {
+      "type": "url",
+      "id": "about_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "about_link_2_text",
+      "label": "Link 2 text",
+      "default": "Sustainability"
+    },
+    {
+      "type": "url",
+      "id": "about_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "about_link_3_text",
+      "label": "Link 3 text",
+      "default": "Magazine"
+    },
+    {
+      "type": "url",
+      "id": "about_link_3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "about_link_4_text",
+      "label": "Link 4 text",
+      "default": "Stores"
+    },
+    {
+      "type": "url",
+      "id": "about_link_4_url",
+      "label": "Link 4 URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury footer"
+    }
+  ]
+}
+{% endschema %}
