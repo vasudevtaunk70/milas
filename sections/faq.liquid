@@ -9,11 +9,6 @@
             {% if faq_items != blank %}     
                 {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, content: section.settings.content -%}        
             {% endif %}
-        {% elsif template contains 'product' %}
-            {% assign faq_items = product.metafields.custom.frequently_asked_question_1.value %}
-            {% if faq_items != blank %}     
-                {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, content: section.settings.content -%}        
-            {% endif %}
         {% else %}
             {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, content: section.settings.content -%}        
         {% endif %}

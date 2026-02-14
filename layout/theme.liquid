@@ -1,7 +1,7 @@
 <!doctype html>
 
 <html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
-  <head>
+  <head>    
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
     <meta name="google-site-verification" content="9alpkf2lhngy2_-yl_KkGhWB8UW-iSyT4ve31t5-TSo" />
@@ -93,17 +93,56 @@
                 max-width: calc(2 * var(--col-size)) !important;
                 grid-template-areas: "image content" !important;
                 grid-template-rows: unset !important;
-                --col-size: 45vw;
+                --col-size: 51vw;
+                height: 29vh;
               }
             }
             section[data-sizing="form-wrapper"] ._gridItem_1q1d2_172:nth-child(2) {            
               align-content: center;
+            }            
+            @media (max-width: 575px){
+              .withImage section div:nth-child(2) {
+                padding: 10px !important;
+                background: #f5f5f5 !important;
+              }
+              .withImage section div:nth-child(2) section h2{
+                font-size: 12px !important;
+                font-weight: 600 !important;
+                margin: 0px !important;
+              }
+              .withImage section div:nth-child(2) section{
+                margin: 5px 10px 10px auto !important;
+              }
+              .withImage section div:nth-child(2) section div{
+                padding: 0px !important;
+              }
+              .withImage section div:nth-child(2) form{
+                gap: 5px !important;
+                padding: 0 10px 0 0;              
+              }
+              .withImage section div:nth-child(2) form #email{
+                padding-top: 0;
+                height: 35px;
+                padding-bottom: 0;
+              }              
+              .withImage section div:nth-child(2) form button{
+                padding: 10px !important;
+              }
+              .withImage section div:nth-child(3){
+                  top: 0px !important;
+                  right: 5px !important;
+              }
+              .withImage section div:nth-child(3) span{
+                background-color: transparent !important;
+              }
             }
+            input::placeholder {
+              color: gray;
+              opacity: 1;
+            }            
           `;
-
-          shadow.appendChild(style);
+          shadow.appendChild(style);              
           console.log('Shopify form styles injected');
-
         }, 300); // checks every 300ms
       })();
     </script>
@@ -112,8 +151,8 @@
             font-family: 'Amiri' !important;
             text-transform: uppercase !important;
         }
-    </style>
-
+        
+    </style>    
   </head>
 
   {% liquid
@@ -157,6 +196,8 @@
       {%- if request.page_type != 'password' -%}
         {%- sections 'footer-group' -%}
       {%- endif -%}
+      
     </main>
+    
   </body>
 </html>

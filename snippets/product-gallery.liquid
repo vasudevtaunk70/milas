@@ -103,6 +103,19 @@ only way to do it on Shopify right now.
   {%- endif -%}
 
   <div class="product-gallery__image-list">
+
+             {% if product.selected_or_first_available_variant.inventory_quantity == 0 and product.selected_or_first_available_variant.inventory_policy == 'continue' %}
+          <badge-list class="badge-list {% if vertical %}badge-list--vertical{% endif %}" >
+                <span class="badge badge--custom bade--preorder" style="background:yellow;color:black; padding: 4px; font-weight: 600;">Pre-order</span>
+              </badge-list>
+            
+        {% else %}
+            {%- if badges != blank -%}
+              <badge-list class="badge-list {% if vertical %}badge-list--vertical{% endif %}">
+                {{- badges -}}
+              </badge-list>
+            {%- endif -%}
+        {% endif %}
     {%- comment -%}
     ----------------------------------------------------------------------------------------------------------------------
     CAROUSEL
